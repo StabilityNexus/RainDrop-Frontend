@@ -2,12 +2,12 @@
 
 import { usePathname } from 'next/navigation'
 import { useTheme } from 'next-themes'
-import { ConnectButton } from '@rainbow-me/rainbowkit'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { WalletButton } from '@/components/WalletButton'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -221,22 +221,7 @@ export function Header() {
             </AnimatePresence>
             
             <div className="flex items-center gap-1">
-              <ConnectButton.Custom>
-                {({ account, chain, openConnectModal, openAccountModal, mounted: btnMounted }) => {
-                  const connected = btnMounted && account && chain
-                  return (
-                    <motion.button
-                      onClick={connected ? openAccountModal : openConnectModal}
-                      className="px-4 py-2 text-sm font-semibold rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500 text-white hover:from-emerald-400 hover:to-cyan-400 transition-all shadow-lg shadow-emerald-500/25"
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      transition={{ type: 'spring', stiffness: 400, damping: 17 }}
-                    >
-                      {connected ? `${account.displayName}` : 'Connect Wallet'}
-                    </motion.button>
-                  )
-                }}
-              </ConnectButton.Custom>
+              <WalletButton />
             </div>
           </div>
         </motion.div>
@@ -278,21 +263,7 @@ export function Header() {
           </Link>
 
           <div className="flex items-center gap-2 z-[1001]">
-            <ConnectButton.Custom>
-              {({ account, chain, openConnectModal, openAccountModal, mounted: btnMounted }) => {
-                const connected = btnMounted && account && chain
-                return (
-                  <motion.button
-                    onClick={connected ? openAccountModal : openConnectModal}
-                    className="px-3 py-1.5 text-xs font-semibold rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500 text-white hover:opacity-90 transition-opacity"
-                    whileTap={{ scale: 0.95 }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 17 }}
-                  >
-                    {connected ? `${account.displayName}` : 'Connect'}
-                  </motion.button>
-                )
-              }}
-            </ConnectButton.Custom>
+            <WalletButton compact />
 
             <motion.button
               ref={setButtonRef}

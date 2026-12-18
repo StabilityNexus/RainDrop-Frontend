@@ -3,6 +3,14 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --walletlink-accent: #10b981;
+  --walletlink-accent-hover: #059669;
+  --walletlink-radius: 16px;
+}
+
+:root.dark {
+  --walletlink-accent: #34d399;
+  --walletlink-accent-hover: #10b981;
 }
 
 @theme inline {
