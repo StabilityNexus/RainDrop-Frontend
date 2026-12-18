@@ -10,7 +10,7 @@ A decentralized token distribution platform built with Next.js, enabling seamles
 
 ## ✨ Features
 
-- 🔗 **Multi-Wallet Support** - Connect with MetaMask, WalletConnect, and other popular wallets via RainbowKit
+- 🔗 **Multi-Wallet Support** - Connect MetaMask and other browser wallets through WalletLink's EIP-6963 discovery. No hosted relay, project ID, or account to register.
 - 🎨 **Modern UI/UX** - Clean, responsive interface built with Radix UI components and Tailwind CSS
 - 🌓 **Dark Mode** - Seamless theme switching with next-themes
 - 🔐 **Secure Transactions** - Built on ethers.js and wagmi for secure blockchain interactions
@@ -44,14 +44,11 @@ Before you begin, ensure you have the following installed:
    pnpm install
    ```
 
-3. **Configure environment variables**
+3. **No wallet setup needed**
    
-   Create a `.env.local` file in the root directory (or use the existing `.env` file):
-   ```bash
-   NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID=your_wallet_connect_project_id
-   ```
-   
-   > 💡 Get your WalletConnect Project ID from [WalletConnect Cloud](https://cloud.walletconnect.com/)
+   WalletLink finds injected wallets in the browser, so there is no project ID or relay service to configure. Install a wallet extension such as MetaMask and open the app.
+
+   > ℹ️ WalletLink connects browser-extension wallets and in-app browsers. There is no desktop-to-phone QR connection.
 
 4. **Run the development server**
    ```bash
@@ -96,8 +93,7 @@ RainDrop-Frontend/
 - **[wagmi](https://wagmi.sh/)** - React Hooks for Ethereum
 - **[viem](https://viem.sh/)** - TypeScript Interface for Ethereum
 - **[ethers.js](https://docs.ethers.org/)** - Ethereum library
-- **[RainbowKit](https://www.rainbowkit.com/)** - Wallet connection UI
-- **[@reown/appkit](https://reown.com/)** - Web3 modal and wallet management
+- **[WalletLink](https://github.com/StabilityNexus/WalletLink)** - Wallet connection through EIP-6963 and EIP-1193, with no relay or project ID
 
 ### UI & Styling
 - **[Tailwind CSS](https://tailwindcss.com/)** - Utility-first CSS framework
@@ -126,6 +122,8 @@ npm run start        # Start production server
 npm run lint         # Run ESLint to check code quality
 ```
 
+> This project uses a static export. After `npm run build`, preview it with `npx serve out`. `npm run start` does not serve the exported site.
+
 ## 🌐 Deployment
 
 ### Vercel (Recommended)
@@ -134,7 +132,7 @@ The easiest way to deploy RainDrop is using [Vercel](https://vercel.com):
 
 1. Push your code to GitHub
 2. Import your repository on Vercel
-3. Add environment variables in Vercel dashboard
+3. No wallet environment variables are needed
 4. Deploy!
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/StabilityNexus/RainDrop-Frontend)
@@ -232,7 +230,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 - Built with [Next.js](https://nextjs.org/) by Vercel
 - UI components from [Radix UI](https://www.radix-ui.com/)
-- Wallet integration by [RainbowKit](https://www.rainbowkit.com/)
+- Wallet integration by [WalletLink](https://github.com/StabilityNexus/WalletLink)
 - Icons by [Lucide](https://lucide.dev/)
 - Animations by [Framer Motion](https://www.framer.com/motion/)
 
